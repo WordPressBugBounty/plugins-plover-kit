@@ -5,7 +5,7 @@ namespace Plover\Kit\Extensions;
 use Plover\Core\Services\Blocks\Blocks;
 use Plover\Core\Services\Extensions\Contract\Extension;
 use Plover\Core\Services\Settings\Control;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 use Plover\Core\Toolkits\StyleEngine;
 /**
  * @since 1.3.0
@@ -94,7 +94,7 @@ class TableOfContents extends Extension {
         if ( !isset( $know_headings[$block['blockName']] ) ) {
             return $block_content;
         }
-        $html = new Document($block_content);
+        $html = new TagProcessor($block_content);
         $heading = $html->get_element_by_tags_priority( [
             'h1',
             'h2',
@@ -108,8 +108,10 @@ class TableOfContents extends Extension {
         }
         // add anchor
         if ( !$heading->get_attribute( 'id' ) ) {
-            $heading_text = trim( $heading->get_dom_element()->textContent );
-            $heading->set_attribute( 'id', $this->sanitize_title( $heading_text ) );
+            $heading_text = trim( $heading->get_text_content() );
+            if ( !empty( $heading_text ) ) {
+                $heading->set_attribute( 'id', $this->sanitize_title( $heading_text ) );
+            }
         }
         return $html->save_html();
     }
@@ -400,7 +402,7 @@ class TableOfContents extends Extension {
         $html = '<' . $list_tag . '>';
         foreach ( $heading_tree as $node ) {
             $heading = $node['heading'];
-            $content = trim( strip_tags( $heading['html'] ) );
+            $content = trim( html_entity_decode( wp_strip_all_tags( $heading['html'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
             $anchor = ( $this->extract_id( $heading['html'] ) ?: $this->sanitize_title( $content ) );
             $link = '';
             if ( $absolute_urls || $heading['page'] !== $current_page ) {

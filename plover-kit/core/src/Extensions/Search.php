@@ -3,7 +3,7 @@
 namespace Plover\Core\Extensions;
 
 use Plover\Core\Services\Extensions\Contract\Extension;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 
 /**
  * Search block enhancement
@@ -42,18 +42,18 @@ class Search extends Extension {
 			return $block_content;
 		}
 
-		$html = new Document( $block_content );
+		$html = new TagProcessor( $block_content );
 		$form = $html->get_element_by_tag_name( 'form' );
 		if ( ! $form ) {
 			return $block_content;
 		}
 
-		$post_type_field = $html->create_element( 'input' );
-		$post_type_field->set_attribute( 'type', 'hidden' );
-		$post_type_field->set_attribute( 'name', 'post_type' );
-		$post_type_field->set_attribute( 'value', $post_type );
+		$post_type_field = sprintf(
+			'<input type="hidden" name="post_type" value="%s"/>',
+			esc_attr( $post_type )
+		);
 
-		$form->append_element( $post_type_field );
+		$form->append_html( $post_type_field );
 
 		return $html->save_html();
 	}

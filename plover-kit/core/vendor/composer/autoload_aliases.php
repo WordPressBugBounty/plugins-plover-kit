@@ -418,6 +418,39 @@ namespace Plover\Core {
     array (
     ),
   ),
+  'Toolkit\\Html\\RawTagProcessor' => 
+  array (
+    'type' => 'class',
+    'classname' => 'RawTagProcessor',
+    'isabstract' => false,
+    'namespace' => 'Toolkit\\Html',
+    'extends' => 'Plover\\Core\\Toolkit\\Html\\RawTagProcessor',
+    'implements' => 
+    array (
+    ),
+  ),
+  'Toolkit\\Html\\Tag' => 
+  array (
+    'type' => 'class',
+    'classname' => 'Tag',
+    'isabstract' => false,
+    'namespace' => 'Toolkit\\Html',
+    'extends' => 'Plover\\Core\\Toolkit\\Html\\Tag',
+    'implements' => 
+    array (
+    ),
+  ),
+  'Toolkit\\Html\\TagProcessor' => 
+  array (
+    'type' => 'class',
+    'classname' => 'TagProcessor',
+    'isabstract' => false,
+    'namespace' => 'Toolkit\\Html',
+    'extends' => 'Plover\\Core\\Toolkit\\Html\\TagProcessor',
+    'implements' => 
+    array (
+    ),
+  ),
   'Toolkit\\Path' => 
   array (
     'type' => 'class',

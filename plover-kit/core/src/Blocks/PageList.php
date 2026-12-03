@@ -5,7 +5,7 @@ namespace Plover\Core\Blocks;
 use Plover\Core\Services\Blocks\Contract\HasSupports;
 use Plover\Core\Services\Blocks\Contract\RenderableBlock;
 use Plover\Core\Services\Blocks\Traits\ShouldNotOverride;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 use Plover\Core\Toolkits\StyleEngine;
 
 /**
@@ -70,7 +70,7 @@ class PageList implements HasSupports, RenderableBlock {
 	 */
 	public function render( $block_content, $block ): string {
 		$attrs = $block['attrs'] ?? [];
-		$html  = new Document( $block_content );
+		$html  = new TagProcessor( $block_content );
 		$list  = $html->get_element_by_tags_priority( array( 'ul', 'ol' ) );
 		if ( ! $list ) {
 			return $block_content;

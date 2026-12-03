@@ -183,14 +183,14 @@ class DashboardServiceProvider extends ServiceProvider {
 	 */
 	public function add_custom_themes_to_popular( $themes, $action, $args ) {
 		// Ignore internal themes api call
-		if ( $args->request === 'plover' ) {
+		if ( isset( $args->request ) && $args->request === 'plover' ) {
 			return $themes;
 		}
 		// Only add custom themes in popular fist page ajax request
 		if ( ! defined( 'DOING_AJAX' ) || ! DOING_AJAX ) {
 			return $themes;
 		}
-		if ( absint( $_POST['request']['page'] ) > 0 || empty( $_POST['request']['browse'] ) || 'popular' !== $_POST['request']['browse'] ) {
+		if ( absint( ( $_POST['request']['page'] ?? 0 ) ) > 0 || empty( $_POST['request']['browse'] ?? '' ) || 'popular' !== ( $_POST['request']['browse'] ?? '' ) ) {
 			return $themes;
 		}
 
@@ -285,14 +285,14 @@ class DashboardServiceProvider extends ServiceProvider {
 	 * @return string[]|null
 	 */
 	public static function release_note() {
-		$link = 'https://wpplover.com/plover-kit/v170-more-code-snippet-types-safer-embedding-and-security-control/';
+		// $link = 'https://wpplover.com/plover-kit/v170-more-code-snippet-types-safer-embedding-and-security-control/';
 
 		return [
-			'link'    => $link,
-			'excerpt' => sprintf(
-				__( '%s Major updates to the code snippets module. More Code Snippet Types, Safer Embedding, and Security Control.', 'plover-kit' ),
-				'<a target="_blank" href="' . esc_url( $link ) . '">' . __( 'Plover Kit v1.7.0 release note:', 'plover-kit' ) . '</a>'
-			),
+			// 'link'    => $link,
+			// 'excerpt' => sprintf(
+			// 	__( '%s Major updates to the code snippets module. More Code Snippet Types, Safer Embedding, and Security Control.', 'plover-kit' ),
+			// 	'<a target="_blank" href="' . esc_url( $link ) . '">' . __( 'Plover Kit v1.7.0 release note:', 'plover-kit' ) . '</a>'
+			// ),
 		];
 	}
 }

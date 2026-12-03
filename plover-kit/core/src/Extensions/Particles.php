@@ -3,7 +3,7 @@
 namespace Plover\Core\Extensions;
 
 use Plover\Core\Services\Extensions\Contract\Extension;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 
 /**
  * @since 1.1.0
@@ -85,7 +85,7 @@ class Particles extends Extension {
 			return $block_content;
 		}
 
-		$html = new Document( $block_content );
+		$html = new TagProcessor( $block_content );
 		$wrap = $html->get_root_element();
 		if ( ! $wrap ) {
 			return $block_content;
@@ -104,10 +104,12 @@ class Particles extends Extension {
 
 		// Insert particles canvas element
 		$id     = plover_block_id( $attrs );
-		$canvas = $html->create_element( 'div' );
-		$canvas->set_attribute( 'id', "plover-particles__canvas-{$id}" );
-		$canvas->set_attribute( 'class', 'plover-particles__canvas' );
-		$wrap->append_element( $canvas );
+		$canvas = sprintf(
+			'<div id="%s" class="plover-particles__canvas"></div>',
+			esc_attr( "plover-particles__canvas-{$id}" )
+		);
+
+		$wrap->append_html( $canvas );
 
 		// Enqueue particle load script
 		$script = $this->get_particle_scripts( "plover-particles__canvas-{$id}", $attrs );

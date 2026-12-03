@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-03T03:44:07+00:00\n"
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-23T09:10:28+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: plover\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #: src/Blocks/Code.php:26
 msgid "No Wrap"
@@ -312,7 +312,7 @@ msgstr ""
 msgid "download"
 msgstr ""
 
-#: src/Extensions/Icon.php:501
+#: src/Extensions/Icon.php:520
 msgid "No such icon library."
 msgstr ""
 
@@ -332,19 +332,19 @@ msgstr ""
 msgid "Add cool particle effects to your designs!"
 msgstr ""
 
-#: src/Extensions/Particles.php:189
+#: src/Extensions/Particles.php:191
 msgid "Basic"
 msgstr ""
 
-#: src/Extensions/Particles.php:193
+#: src/Extensions/Particles.php:195
 msgid "Snow"
 msgstr ""
 
-#: src/Extensions/Particles.php:197
+#: src/Extensions/Particles.php:199
 msgid "NASA"
 msgstr ""
 
-#: src/Extensions/Particles.php:201
+#: src/Extensions/Particles.php:203
 msgid "Colorful Bubbles"
 msgstr ""
 
@@ -395,17 +395,17 @@ msgstr ""
 msgid "Shape divider is used to create visual separation between different sections of content."
 msgstr ""
 
-#: src/Extensions/ShapeDivider.php:179
+#: src/Extensions/ShapeDivider.php:181
 msgctxt "Shapes name"
 msgid "None"
 msgstr ""
 
-#: src/Extensions/ShapeDivider.php:183
+#: src/Extensions/ShapeDivider.php:185
 msgctxt "Shapes name"
 msgid "Tilt"
 msgstr ""
 
-#: src/Extensions/ShapeDivider.php:187
+#: src/Extensions/ShapeDivider.php:189
 msgctxt "Shapes name"
 msgid "Triangle"
 msgstr ""

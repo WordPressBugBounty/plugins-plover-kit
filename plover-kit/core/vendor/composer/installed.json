@@ -196,23 +196,23 @@
         },
         {
             "name": "plover/toolkit",
-            "version": "v1.0.2",
-            "version_normalized": "1.0.2.0",
+            "version": "v1.0.4",
+            "version_normalized": "1.0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-plover/wp-toolkit.git",
-                "reference": "33c4aa4eb34052fc26b5daa44240f7b34c532334"
+                "reference": "7a5804e4e1b83f8cb0534198df7293484a56d699"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-plover/wp-toolkit/zipball/33c4aa4eb34052fc26b5daa44240f7b34c532334",
-                "reference": "33c4aa4eb34052fc26b5daa44240f7b34c532334",
+                "url": "https://api.github.com/repos/wp-plover/wp-toolkit/zipball/7a5804e4e1b83f8cb0534198df7293484a56d699",
+                "reference": "7a5804e4e1b83f8cb0534198df7293484a56d699",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.2.5"
             },
-            "time": "2026-04-07T08:22:46+00:00",
+            "time": "2026-12-03T03:38:59+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -237,7 +237,7 @@
             ],
             "support": {
                 "issues": "https://github.com/wp-plover/wp-toolkit/issues",
-                "source": "https://github.com/wp-plover/wp-toolkit/tree/v1.0.2"
+                "source": "https://github.com/wp-plover/wp-toolkit/tree/v1.0.4"
             },
             "install-path": "../plover/toolkit"
         }

@@ -2,11 +2,11 @@
 
 namespace Plover\Core\Extensions;
 
-use Plover\Core\Services\Blocks\Blocks;
 use Plover\Core\Services\Extensions\Contract\Extension;
 use Plover\Core\Toolkits\Format;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 use Plover\Core\Toolkits\Responsive;
+use Plover\Core\Toolkits\StyleEngine;
 
 /**
  * @since 1.1.0
@@ -18,7 +18,7 @@ class ShapeDivider extends Extension {
 	/**
 	 * @return void
 	 */
-	public function register( Blocks $blocks ) {
+	public function register() {
 		$this->modules->register( self::MODULE_NAME, array(
 			'label'   => __( 'Shape Divider', 'plover' ),
 			'excerpt' => __( 'Shape divider is used to create visual separation between different sections of content.', 'plover' ),
@@ -102,33 +102,29 @@ class ShapeDivider extends Extension {
 		$negative = isset( $attrs['invertShape'] ) && $attrs['invertShape'] && in_array( 'shape_invert', $shape_data['options'] );
 		$flip     = isset( $attrs['flipShape'] ) && $attrs['flipShape'] && in_array( 'shape_flip', $shape_data['options'] );
 
-		$svg = ( new Document( $shape_data['files'][ $negative ? 'negative' : 'svg' ] ?? '' ) )->get_root_element();
-		if ( ! $svg ) {
+		$svg_html = Format::sanitize_svg( $shape_data['files'][ $negative ? 'negative' : 'svg' ] ?? '', [ 'width', 'height', 'style' ] );
+		if ( '' === $svg_html ) {
 			return $block_content;
 		}
 
-		$html = new Document( $block_content );
+		$html = new TagProcessor( $block_content );
 		$wrap = $html->get_root_element();
 		if ( ! $wrap ) {
 			return $block_content;
 		}
 
-
 		$wrap->add_classnames( 'plover-shape-divider__block' );
-		$shape = $html->create_element( 'div' );
-		$shape->set_attribute( 'class', 'plover-shape-divider' );
-		$shape->set_attribute( 'data-position', $attrs['shapePosition'] ?? 'bottom' );
-		$shape->set_attribute( 'data-negative', $negative ? 'true' : 'false' );
-		$shape->set_attribute( 'data-flip', $flip ? 'true' : 'false' );
 
-		$shape_styles = [
+		// Building the HTML structure for shape wrapper
+		$shape_classes = array( 'plover-shape-divider' );
+		$shape_styles  = array(
 			'--plover-shape-color'   => $attrs['shapeColor'] ?? '',
 			'--plover-shape-z-index' => (string) intval( $attrs['shapeZIndex'] ?? '' ),
-		];
+		);
 
 		if ( isset( $attrs['shapeWidth'] ) && $attrs['shapeWidth'] ) {
-			$shape->add_classnames( [ 'has-custom-width' ] );
-			$shape_width = Responsive::promote_scalar_value_into_responsive( $attrs['shapeWidth'], true );
+			$shape_classes[] = 'has-custom-width';
+			$shape_width     = Responsive::promote_scalar_value_into_responsive( $attrs['shapeWidth'], true );
 
 			$shape_styles['--plover-shape-width-desktop'] = Format::sanitize_unit_value( $shape_width['desktop'] );
 			$shape_styles['--plover-shape-width-tablet']  = Format::sanitize_unit_value( $shape_width['tablet'] );
@@ -136,19 +132,25 @@ class ShapeDivider extends Extension {
 		}
 
 		if ( isset( $attrs['shapeHeight'] ) && $attrs['shapeHeight'] ) {
-			$shape->add_classnames( [ 'has-custom-height' ] );
-			$shape_height = Responsive::promote_scalar_value_into_responsive( $attrs['shapeHeight'], true );
+			$shape_classes[] = 'has-custom-height';
+			$shape_height    = Responsive::promote_scalar_value_into_responsive( $attrs['shapeHeight'], true );
 
 			$shape_styles['--plover-shape-height-desktop'] = Format::sanitize_unit_value( $shape_height['desktop'] );
 			$shape_styles['--plover-shape-height-tablet']  = Format::sanitize_unit_value( $shape_height['tablet'] );
 			$shape_styles['--plover-shape-height-mobile']  = Format::sanitize_unit_value( $shape_height['mobile'] );
 		}
 
-		$shape->set_styles( $shape_styles );
+		$shape_html = sprintf(
+			'<div class="%s" data-position="%s" data-negative="%s" data-flip="%s" style="%s">%s</div>',
+			esc_attr( implode( ' ', $shape_classes ) ),
+			esc_attr( $attrs['shapePosition'] ?? 'bottom' ),
+			$negative ? 'true' : 'false',
+			$flip ? 'true' : 'false',
+			esc_attr( StyleEngine::compile_css( $shape_styles ) ),
+			$svg_html
+		);
 
-		$imported_svg = $html->get_dom()->importNode( $svg->get_dom_element(), true );
-		$shape->get_dom_element()->appendChild( $imported_svg );
-		$wrap->append_element( $shape );
+		$wrap->append_html( $shape_html );
 
 		return $html->save_html();
 	}
@@ -187,6 +189,10 @@ class ShapeDivider extends Extension {
 				'title'   => _x( 'Triangle', 'Shapes name', 'plover' ),
 				'options' => array( 'shape_invert' ),
 			),
+			'clouds'                => array(
+				'title'   => _x( 'Clouds (Pro)', 'Shapes', 'plover-kit' ),
+				'options' => array( 'shape_flip' ),
+			)
 		];
 
 		$shapes = apply_filters( 'plover_core_shape_dividers', $shapes );

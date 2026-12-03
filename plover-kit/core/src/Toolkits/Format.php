@@ -3,7 +3,7 @@
 namespace Plover\Core\Toolkits;
 
 use Plover\Core\Services\Settings\Control;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 
 /**
  * Sanitize and escape utils.
@@ -451,10 +451,11 @@ class Format {
 	 * Sanitize raw SVG string.
 	 *
 	 * @param string $svg
+	 * @param array $removed_attrs
 	 *
 	 * @return string
 	 */
-	public static function sanitize_svg( $svg ) {
+	public static function sanitize_svg( $svg, $removed_attrs = array( 'width', 'height', 'style', 'class' ) ) {
 		static $sanitizer = null;
 
 		if ( is_null( $sanitizer ) ) {
@@ -463,20 +464,22 @@ class Format {
 			$sanitizer->removeXMLTag( true );
 		}
 
-		$dom    = new Document( $svg );
-		$svg_el = $dom->get_element_by_tag_name( 'svg' );
+		$svg = $sanitizer->sanitize( $svg );
+		if ( ! $svg ) {
+			return '';
+		}
+
+		$processor    = new TagProcessor( $svg );
+		$svg_el = $processor->get_element_by_tag_name( 'svg' );
 		if ( ! $svg_el ) {
 			return '';
 		}
 
 		// Removing attributes that affect custom style for SVG element.
-		$svg_el->remove_attribute( 'width' );
-		$svg_el->remove_attribute( 'height' );
-		$svg_el->remove_attribute( 'style' );
-		$svg_el->remove_attribute( 'class' );
-		$svg = $dom->save_html();
-
-		$svg = $sanitizer->sanitize( $svg );
+		foreach ($removed_attrs as $attr) {
+			$svg_el->remove_attribute( $attr );
+		}
+		$svg = $processor->save_html();
 
 		// Remove comments and spaces to minify store size.
 		$svg = preg_replace( '/<!--(.|\s)*?-->/', '', $svg );

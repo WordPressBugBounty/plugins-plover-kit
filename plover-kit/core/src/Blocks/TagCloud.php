@@ -5,7 +5,7 @@ namespace Plover\Core\Blocks;
 use Plover\Core\Services\Blocks\Contract\HasSupports;
 use Plover\Core\Services\Blocks\Contract\RenderableBlock;
 use Plover\Core\Services\Blocks\Traits\ShouldNotOverride;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 use Plover\Core\Toolkits\StyleEngine;
 
 /**
@@ -46,7 +46,7 @@ class TagCloud implements HasSupports, RenderableBlock {
 	 */
 	public function render( $block_content, $block ): string {
 		$attrs = $block['attrs'] ?? [];
-		$html  = new Document( $block_content );
+		$html  = new TagProcessor( $block_content );
 		$root  = $html->get_root_element();
 		if ( ! $root ) {
 			return $block_content;

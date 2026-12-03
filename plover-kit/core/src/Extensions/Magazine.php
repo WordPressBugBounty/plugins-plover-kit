@@ -4,7 +4,7 @@ namespace Plover\Core\Extensions;
 
 use Plover\Core\Services\Extensions\Contract\Extension;
 use Plover\Core\Toolkits\Format;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 use Plover\Core\Toolkits\Responsive;
 use Plover\Core\Toolkits\Str;
 use Plover\Core\Toolkits\StyleEngine;
@@ -135,7 +135,7 @@ class Magazine extends Extension {
 			return $block_content;
 		}
 
-		$html = new Document( $block_content );
+		$html = new TagProcessor( $block_content );
 		$wrap = $html->get_root_element();
 		if ( ! $wrap ) {
 			return $block_content;
@@ -160,10 +160,11 @@ class Magazine extends Extension {
 
 		$wrap->add_classnames( $classnames );
 		$wrap->add_styles( $styles );
-		foreach( $wrap->children() as $el ) {
+
+		$wrap->each_child( static function( $el ) {
 			$el->add_classnames( [ 'plover-magazine-item' ] );
-		}
-		
+		} );
+
 		return $html->save_html();
 	}
 

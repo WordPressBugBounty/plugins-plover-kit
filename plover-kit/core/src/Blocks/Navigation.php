@@ -5,7 +5,7 @@ namespace Plover\Core\Blocks;
 use Plover\Core\Services\Blocks\Contract\HasSupports;
 use Plover\Core\Services\Blocks\Contract\RenderableBlock;
 use Plover\Core\Services\Blocks\Traits\ShouldNotOverride;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 
 /**
  * @since 1.2.7
@@ -67,7 +67,7 @@ class Navigation implements HasSupports, RenderableBlock {
             return $block_content;
         }
 
-        $html  = new Document( $block_content );
+        $html  = new TagProcessor( $block_content );
         $root = $html->get_root_element();
         if ( ! $root ) {
             return $block_content;

@@ -3,7 +3,7 @@
 namespace Plover\Core\Extensions;
 
 use Plover\Core\Services\Extensions\Contract\Extension;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 
 /**
  * @since 1.0.0
@@ -67,7 +67,7 @@ class Sticky extends Extension {
 			return $block_content;
 		}
 
-		$html = new Document( $block_content );
+		$html = new TagProcessor( $block_content );
 		$wrap = $html->get_root_element();
 		if ( ! $wrap ) {
 			return $block_content;

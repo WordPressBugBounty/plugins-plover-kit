@@ -5,7 +5,7 @@ namespace Plover\Core\Extensions;
 use Plover\Core\Services\Extensions\Contract\Extension;
 use Plover\Core\Services\Settings\Control;
 use Plover\Core\Toolkits\Filesystem;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 use Plover\Core\Toolkits\Str;
 
 /**
@@ -211,7 +211,7 @@ class Highlight extends Extension {
 			return $block_content;
 		}
 
-		$html = new Document( $block_content );
+		$html = new TagProcessor( $block_content );
 		$wrap = $html->get_element_by_tag_name( 'pre' );
 		if ( ! $wrap ) {
 			return $block_content;

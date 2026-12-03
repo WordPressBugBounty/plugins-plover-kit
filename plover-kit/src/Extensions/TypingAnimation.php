@@ -4,7 +4,7 @@ namespace Plover\Kit\Extensions;
 
 use Plover\Core\Services\Blocks\Blocks;
 use Plover\Core\Services\Extensions\Contract\Extension;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 /**
  * Text typing animation
  *

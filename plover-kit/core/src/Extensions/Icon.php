@@ -6,7 +6,7 @@ use Plover\Core\Assets\Icons;
 use Plover\Core\Nest\Router\Auth;
 use Plover\Core\Nest\Router\Router;
 use Plover\Core\Services\Extensions\Contract\Extension;
-use Plover\Core\Toolkits\Html\Document;
+use Plover\Core\Toolkits\Html\TagProcessor;
 use Plover\Core\Toolkits\StyleEngine;
 
 /**
@@ -308,7 +308,7 @@ class Icon extends Extension {
 			$allowedposttags
 		);
 	}
-
+	
 	/**
 	 * Render button with icon.
 	 *
@@ -334,8 +334,9 @@ class Icon extends Extension {
 			return $block_content;
 		}
 
-		$svg = ( new Document( $icon ) )->get_root_element();
-		if ( ! $svg ) {
+		$svg_processor = new TagProcessor( $icon );
+		$svg_el        = $svg_processor->get_root_element();
+		if ( ! $svg_el ) {
 			return $block_content;
 		}
 
@@ -343,27 +344,27 @@ class Icon extends Extension {
 		$icon_size     = $attrs['iconSize'] ?? '18px';
 
 		if ( $icon_size ) {
-			$svg->set_attribute( 'width', $icon_size );
-			$svg->set_attribute( 'height', $icon_size );
+			$svg_el->set_attribute( 'width', $icon_size );
+			$svg_el->set_attribute( 'height', $icon_size );
 		}
 
 		// adapt the icon color
-		if ( ! $svg->get_attribute( 'fill' ) ) {
-			$svg->set_attribute( 'fill', 'currentColor' );
+		if ( ! $svg_el->get_attribute( 'fill' ) ) {
+			$svg_el->set_attribute( 'fill', 'currentColor' );
 		}
-		if ( ! $svg->get_attribute( 'stroke' ) ) {
-			$svg->set_attribute( 'stroke', 'currentColor' );
+		if ( ! $svg_el->get_attribute( 'stroke' ) ) {
+			$svg_el->set_attribute( 'stroke', 'currentColor' );
 		}
 
-		$html     = new Document( $block_content );
-		$imported = $html->get_dom()->importNode( $svg->get_dom_element(), true );
+		$svg_html = $svg_processor->save_html();
 
-		$el = $html->get_element_by_tags_priority( array( 'button', 'a', '*' ) );
+		$html = new TagProcessor( $block_content );
+		$el   = $html->get_element_by_tags_priority( array( 'button', 'a', '*' ) );
+
 		if ( ! $el ) { // empty content, we need to render button element in server-side
-			$wrap  = $html->create_element( 'div' );
 			$width = $attrs['width'] ?? null;
 
-			$wrap->set_attribute( 'class', StyleEngine::clsx(
+			$wrap_class = StyleEngine::clsx(
 				'wp-block-button',
 				$attrs['className'] ?? null,
 				array(
@@ -371,9 +372,8 @@ class Icon extends Extension {
 					'has-custom-font-size'                             =>
 						array_key_exists( 'fontSize', $attrs ) || isset( $attrs['style']['typography']['fontSize'] ),
 				)
-			) );
+			);
 
-			$el            = $html->create_element( 'a' );
 			$button_styles = wp_style_engine_get_styles(
 				array(
 					'color'   => StyleEngine::get_block_color_styles( $attrs ),
@@ -386,16 +386,35 @@ class Icon extends Extension {
 				)
 			);
 
-			$el->set_attribute( 'class', StyleEngine::clsx(
+			$link_class = StyleEngine::clsx(
 				$button_styles['classnames'] ?? null,
 				'wp-block-button__link wp-element-button'
-			) );
-			if ( ! empty( $button_styles['declarations'] ) ) {
-				$el->add_styles( $button_styles['declarations'] );
+			);
+
+			$declarations = $button_styles['declarations'] ?? array();
+			$gap          = StyleEngine::get_block_gap_value( $attrs );
+			if ( isset( $gap ) ) {
+				$declarations['--plover--style--block-gap'] = $gap;
 			}
 
-			$wrap->append_element( $el );
-			$html->append_element( $wrap );
+			$attr_html = '';
+			if ( ! empty( $declarations ) ) {
+				$attr_html .= ' style="' . esc_attr( StyleEngine::compile_css( $declarations ) ) . '"';
+			}
+			if ( isset( $attrs['ariaLabel'] ) && $attrs['ariaLabel'] ) {
+				$attr_html .= ' aria-label="' . esc_attr( $attrs['ariaLabel'] ) . '"';
+			}
+			if ( isset( $attrs['hideFromScreenReaders'] ) && $attrs['hideFromScreenReaders'] ) {
+				$attr_html .= ' aria-hidden="true"';
+			}
+
+			return sprintf(
+				'<div class="%s"><a class="%s"%s>%s</a></div>',
+				esc_attr( $wrap_class ),
+				esc_attr( $link_class ),
+				$attr_html,
+				$svg_html
+			);
 		}
 
 		// accessibility attributes
@@ -413,9 +432,9 @@ class Icon extends Extension {
 		}
 
 		if ( $icon_position === 'left' ) {
-			$el->get_dom_element()->insertBefore( $imported, $el->get_dom_element()->firstChild );
+			$el->prepend_html( $svg_html );
 		} else {
-			$el->get_dom_element()->appendChild( $imported );
+			$el->append_html( $svg_html );
 		}
 
 		return $html->save_html();

@@ -1,3 +1,7 @@
+= 1.3.8 =
+
+* Ref: Migrating from DOMDocument to WP_HTML_Tag_Processor
+
 = 1.3.7 =
 
 * Ref: Allow the z-index value of a sticky block to be zero
