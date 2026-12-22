@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('plover-components', 'plover-kit-data', 'plover-utils', 'react', 'wp-components', 'wp-element', 'wp-i18n', 'wp-primitives'), 'version' => '99f31ec11d983911e020');
+<?php return array('dependencies' => array('plover-components', 'plover-kit-data', 'plover-utils', 'react', 'wp-components', 'wp-data', 'wp-element', 'wp-i18n', 'wp-notices', 'wp-primitives'), 'version' => '59e8af34e15db4c9d758');

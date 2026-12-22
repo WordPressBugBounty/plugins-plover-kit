@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wp-plover/plover-kit',
-        'pretty_version' => 'v1.7.3',
-        'version' => '1.7.3.0',
-        'reference' => 'eeb813fb319deeae6175b147919f22cac6fe72ef',
+        'pretty_version' => 'v1.7.4',
+        'version' => '1.7.4.0',
+        'reference' => '18c18ce46c69b304511f5c5f3b0c02c5c1386aac',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'wp-plover/plover-kit' => array(
-            'pretty_version' => 'v1.7.3',
-            'version' => '1.7.3.0',
-            'reference' => 'eeb813fb319deeae6175b147919f22cac6fe72ef',
+            'pretty_version' => 'v1.7.4',
+            'version' => '1.7.4.0',
+            'reference' => '18c18ce46c69b304511f5c5f3b0c02c5c1386aac',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

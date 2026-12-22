@@ -34,8 +34,17 @@ use Plover\Kit\Extensions\ReadingProgress;
 class PluginServiceProvider extends ServiceProvider {
     /**
      * All plugin packages.
+     * 
+     * @var array
      */
     protected const PLUGIN_PACKAGES = ['dashboard', 'data', 'route'];
+
+    /**
+     * All vendor packages
+     * 
+     * @var array
+     */
+    protected const VENDOR_PACKAGES = ['plover-kit-router'];
 
     /**
      * @return void
@@ -97,6 +106,32 @@ class PluginServiceProvider extends ServiceProvider {
             wp_register_script(
                 "plover-kit-{$package}",
                 plover_kit()->app_url( "assets/js/packages/{$package}/index.min.js" ),
+                $asset['dependencies'] ?? array(),
+                $ver,
+                false
+            );
+            $this->enqueue_core_styles_from_deps( $asset['dependencies'] ?? array() );
+        }
+        foreach ( self::VENDOR_PACKAGES as $package ) {
+            $asset = array();
+            $asset_file = plover_kit()->app_path( "assets/js/vendor/{$package}/index.min.asset.php" );
+            if ( is_file( $asset_file ) ) {
+                $asset = (require $asset_file);
+            }
+            $ver = $asset['version'] ?? (( $this->core->is_debug() ? time() : PLOVER_KIT_VERSION ));
+            $style_file = plover_kit()->app_path( "assets/js/vendor/{$package}/style.min.css" );
+            if ( is_file( $style_file ) ) {
+                wp_register_style(
+                    $package,
+                    plover_kit()->app_url( "assets/js/vendor/{$package}/style.min.css" ),
+                    [],
+                    $ver
+                );
+                wp_style_add_data( $package, 'rtl', 'replace' );
+            }
+            wp_register_script(
+                $package,
+                plover_kit()->app_url( "assets/js/vendor/{$package}/index.min.js" ),
                 $asset['dependencies'] ?? array(),
                 $ver,
                 false

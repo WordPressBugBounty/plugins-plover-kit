@@ -8,16 +8,16 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T03:45:11+00:00\n"
-"Project-Id-Version: Plover Kit 1.7.3\n"
+"POT-Creation-Date: 2026-12-22T11:25:45+00:00\n"
+"Project-Id-Version: Plover Kit 1.7.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plover-kit\n"
 "X-Domain: plover-kit\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: plover-kit.php:3
-#: src/Services/DashboardServiceProvider.php:64
-#: src/Services/DashboardServiceProvider.php:65
+#: src/Services/DashboardServiceProvider.php:66
+#: src/Services/DashboardServiceProvider.php:67
 msgid "Plover Kit"
 msgstr ""
 
@@ -349,7 +349,7 @@ msgstr ""
 
 #: src/Extensions/CodeSnippets.php:24
 #: src/Extensions/CodeSnippets.php:492
-#: static/scripts/block-extensions/code-snippets/entry.jsx:86
+#: static/scripts/block-extensions/code-snippets/entry.jsx:67
 msgid "Code Snippets"
 msgstr ""
 
@@ -946,31 +946,45 @@ msgstr ""
 msgid "Unable to connect to the filesystem. Please confirm your credentials."
 msgstr ""
 
-#: src/Services/DashboardServiceProvider.php:75
+#: src/Services/DashboardServiceProvider.php:77
 msgid "Plover Kit Modules"
 msgstr ""
 
-#: src/Services/DashboardServiceProvider.php:76
+#: src/Services/DashboardServiceProvider.php:78
 msgid "Modules"
 msgstr ""
 
-#: src/Services/DashboardServiceProvider.php:114
+#: src/Services/DashboardServiceProvider.php:124
 msgid "Plover Theme"
 msgstr ""
 
-#: src/Services/DashboardServiceProvider.php:115
+#: src/Services/DashboardServiceProvider.php:125
 msgid "Looking for a WordPress theme? Plover Theme works perfectly with Plover Kit. As a Full Site Editing theme, Plover utilizes the WordPress block editor and the extensions provided by the Plover Kit to create unique and eye-catching web design."
 msgstr ""
 
-#: src/Services/DashboardServiceProvider.php:128
+#: src/Services/DashboardServiceProvider.php:138
 msgid "Plover Kit Dashboard"
 msgstr ""
 
-#: src/Services/DashboardServiceProvider.php:146
+#: src/Services/DashboardServiceProvider.php:156
 msgid "Release Note"
 msgstr ""
 
-#: src/Services/DashboardServiceProvider.php:256
+#. translators: %s: Plugin name
+#: src/Services/DashboardServiceProvider.php:247
+#, php-format
+msgid "Installing %s"
+msgstr ""
+
+#: src/Services/DashboardServiceProvider.php:273
+msgid "Plover Form"
+msgstr ""
+
+#: src/Services/DashboardServiceProvider.php:274
+msgid "Block based Form Builder & Workflow Automation."
+msgstr ""
+
+#: src/Services/DashboardServiceProvider.php:334
 msgid "Sorry, you are not allowed to install this theme."
 msgstr ""
 
@@ -1080,8 +1094,8 @@ msgstr ""
 #: assets/js/patterns/index.js:1
 #: static/blocks/patterns/components/pattern-actions.jsx:31
 #: static/scripts/block-extensions/code-snippets/view/code-snippet-list/table-row.js:55
-#: static/scripts/dashboard/Module.jsx:102
-#: static/scripts/dashboard/PrimarySidebar.jsx:86
+#: static/scripts/dashboard/Module.jsx:103
+#: static/scripts/dashboard/PrimarySidebar.jsx:96
 msgid "Upgrade"
 msgstr ""
 
@@ -1264,8 +1278,8 @@ msgstr ""
 #: assets/js/toc/index.js:2
 #: static/blocks/toc/edit.jsx:200
 #: static/scripts/block-extensions/reading-time__premium_only/edit.jsx:74
-#: static/scripts/dashboard/Module.jsx:108
-#: static/scripts/dashboard/ModuleSettings.jsx:214
+#: static/scripts/dashboard/Module.jsx:109
+#: static/scripts/dashboard/ModuleSettings.jsx:218
 msgid "Settings"
 msgstr ""
 
@@ -1424,6 +1438,10 @@ msgstr ""
 
 #: static/packages/dashboard/generic-controls/index.jsx:74
 msgid "Reset to Default value"
+msgstr ""
+
+#: static/packages/dashboard/prompt/index.js:7
+msgid "Your changes may not be saved."
 msgstr ""
 
 #: static/packages/dashboard/upgrade/index.js:19
@@ -1650,7 +1668,7 @@ msgid "Role"
 msgstr ""
 
 #: static/scripts/block-extensions/code-snippets/components/manage-capability-action/capability-table.js:151
-#: static/scripts/dashboard/Modules.jsx:104
+#: static/scripts/dashboard/Modules.jsx:112
 msgid "Save changes"
 msgstr ""
 
@@ -1658,21 +1676,11 @@ msgstr ""
 msgid "Manage Capability"
 msgstr ""
 
-#. translators: %s: release notes link.
-#: static/scripts/block-extensions/code-snippets/entry.jsx:42
-#, js-format
-msgid "Plover Kit v1.7.0 introduces major updates to the code snippets module. Some features are no longer backward compatible. Please read the %s."
-msgstr ""
-
-#: static/scripts/block-extensions/code-snippets/entry.jsx:47
-msgid "release notes and migration guide"
-msgstr ""
-
-#: static/scripts/block-extensions/code-snippets/entry.jsx:85
+#: static/scripts/block-extensions/code-snippets/entry.jsx:66
 msgid "Code Snippet Editor"
 msgstr ""
 
-#: static/scripts/block-extensions/code-snippets/entry.jsx:95
+#: static/scripts/block-extensions/code-snippets/entry.jsx:76
 #: static/scripts/block-extensions/code-snippets/view/code-snippet-list/index.js:157
 msgid "Add New Snippet"
 msgstr ""
@@ -2327,7 +2335,7 @@ msgid "Loader"
 msgstr ""
 
 #: static/scripts/block-extensions/preloader/layout/Settings.jsx:88
-#: static/scripts/dashboard/ModuleSettings.jsx:193
+#: static/scripts/dashboard/ModuleSettings.jsx:197
 msgid "Save Changes"
 msgstr ""
 
@@ -2586,8 +2594,8 @@ msgstr ""
 msgid "Add Word"
 msgstr ""
 
-#: static/scripts/dashboard/Module.jsx:93
-#: static/scripts/dashboard/PrimarySidebar.jsx:35
+#: static/scripts/dashboard/Module.jsx:94
+#: static/scripts/dashboard/PrimarySidebar.jsx:45
 msgid "Documentation"
 msgstr ""
 
@@ -2595,15 +2603,15 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: static/scripts/dashboard/Modules.jsx:88
+#: static/scripts/dashboard/Modules.jsx:96
 msgid "Toggle all"
 msgstr ""
 
-#: static/scripts/dashboard/Modules.jsx:96
+#: static/scripts/dashboard/Modules.jsx:104
 msgid "Filter..."
 msgstr ""
 
-#: static/scripts/dashboard/ModuleSettings.jsx:97
+#: static/scripts/dashboard/ModuleSettings.jsx:101
 msgid "Reset to default"
 msgstr ""
 
@@ -2611,68 +2619,76 @@ msgstr ""
 msgid "No Result"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:11
+#: static/scripts/dashboard/PrimarySidebar.jsx:21
 msgid "Useful Links"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:22
+#: static/scripts/dashboard/PrimarySidebar.jsx:32
 msgid "Plugin Homepage"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:49
-#: static/scripts/dashboard/PrimarySidebar.jsx:101
+#: static/scripts/dashboard/PrimarySidebar.jsx:59
+#: static/scripts/dashboard/PrimarySidebar.jsx:111
 msgid "Support Forum"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:60
+#: static/scripts/dashboard/PrimarySidebar.jsx:70
 msgid "Rate Us 5 Stars"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:70
+#: static/scripts/dashboard/PrimarySidebar.jsx:80
 msgid "Upgrade to Premium"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:74
+#: static/scripts/dashboard/PrimarySidebar.jsx:84
 msgid "Take your site building to the next level with Premium. Unlock advanced modules and professional features that give you complete creative freedom — all while keeping your site fast with our modular design."
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:92
+#: static/scripts/dashboard/PrimarySidebar.jsx:102
 msgid "Free vs Premium"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:105
+#: static/scripts/dashboard/PrimarySidebar.jsx:115
 msgid "If you have any question about using this plugin, feel free to create a new topic in the support forum."
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:118
+#: static/scripts/dashboard/PrimarySidebar.jsx:128
 msgid "Create a Topic"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:126
+#: static/scripts/dashboard/PrimarySidebar.jsx:136
+msgid "Recommend Plugins"
+msgstr ""
+
+#: static/scripts/dashboard/PrimarySidebar.jsx:150
+msgid "Install"
+msgstr ""
+
+#: static/scripts/dashboard/PrimarySidebar.jsx:162
 msgid "Get Expert WordPress Help"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:130
+#: static/scripts/dashboard/PrimarySidebar.jsx:166
 msgid "Facing a bug or need a custom feature? Our WordPress experts are available to help with fixes, custom development, and optimization."
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:147
+#: static/scripts/dashboard/PrimarySidebar.jsx:183
 msgid "Get a Quote"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:156
+#: static/scripts/dashboard/PrimarySidebar.jsx:192
 msgid "Affiliation"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:160
+#: static/scripts/dashboard/PrimarySidebar.jsx:196
 msgid "Like the plugin? Become our ambassador and earn cash ;-)"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:164
+#: static/scripts/dashboard/PrimarySidebar.jsx:200
 msgid "Refer new customers to our plugin and earn 30% commission on each successful sale you refer!"
 msgstr ""
 
-#: static/scripts/dashboard/PrimarySidebar.jsx:186
+#: static/scripts/dashboard/PrimarySidebar.jsx:222
 msgid "Become an affiliate"
 msgstr ""
 

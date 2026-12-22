@@ -4,6 +4,7 @@ namespace Plover\Kit\Services;
 
 use Plover\Core\Assets\Scripts;
 use Plover\Core\Assets\Styles;
+use Plover\Core\Toolkits\Plugin;
 use Plover\Core\Framework\ServiceProvider;
 use Plover\Kit\Toolkits\Theme;
 
@@ -27,6 +28,7 @@ class DashboardServiceProvider extends ServiceProvider {
 		add_filter( 'plover_core_should_localize_dashboard_data', [ $this, 'is_dashboard_screen' ] );
 		add_action( 'admin_action_install_plover_theme', [ $this, 'install_plover_theme' ] );
 		add_filter( 'themes_api_result', [ $this, 'add_custom_themes_to_popular' ], 10, 3 );
+		add_action( 'admin_action_plover_kit_install_recommend_plugin', [ $this, 'install_recommend_plugin' ] );
 
 		// Show release note
 		if ( self::release_note() ) {
@@ -101,6 +103,14 @@ class DashboardServiceProvider extends ServiceProvider {
 		$data['expert_page']       = 'https://wpplover.com/expert/';
 		$data['affiliation']       = esc_url( admin_url( 'admin.php?page=plover-kit-affiliation' ) );
 		$data['registered_blocks'] = $this->get_registered_blocks();
+
+		$data['recommend_plugins'] = array(
+			'action'  => add_query_arg( array(
+				'action'   => 'plover_kit_install_recommend_plugin',
+				'_wpnonce' => wp_create_nonce( 'plover_kit_install_recommend_plugin' )
+			), admin_url( 'admin.php' ) ),
+			'plugins' => $this->recommended_plugins()
+		);
 
 		if ( get_template() !== 'plover' ) {
 			$data['theme'] = [
@@ -201,6 +211,74 @@ class DashboardServiceProvider extends ServiceProvider {
 		);
 
 		return $themes;
+	}
+
+	/**
+	 * Install and active recommend plugin
+	 * 
+	 * @return void
+	 */
+	public function install_recommend_plugin() {
+		check_ajax_referer( 'plover_kit_install_recommend_plugin' );
+
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			wp_die(
+				'<h1>' . __( 'You need a higher level of permission.', 'plover-form' ) . '</h1>' .
+				'<p>' . __( 'Sorry, you are not allowed to activate plugins on this site.', 'plover-form' ) . '</p>',
+				403
+			);
+		}
+
+		$slug    = sanitize_text_field( $_GET['slug'] ?? '' );
+		$plugins = $this->recommended_plugins();
+		$matches = array_filter( $plugins, fn( $item ) => $item['slug'] === $slug );
+		$item    = $matches ? reset( $matches ) : null;
+		if ( ! $item ) {
+			wp_die(
+				'<h1>' . __( 'You are not allowed to install this plugin.', 'plover-form' ) . '</h1>' .
+				'<p>' . __( 'Sorry, you are not allowed to install this plugin.', 'plover-form' ) . '</p>',
+				403
+			);
+		}
+
+		global $title;
+		$title = sprintf(
+			/* translators: %s: Plugin name  */
+			esc_html__( 'Installing %s', 'plover-kit' ),
+			$item['title']
+		);
+
+		require_once ABSPATH . 'wp-admin/admin-header.php';
+
+		?>
+		<div class="wrap">
+			<?php
+			Plugin::install( [
+				$item['slug'] => esc_html( $item['title'] ),
+			], admin_url( 'plugins.php' ) );
+			?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Get recommended plugins
+	 * 
+	 * @return array
+	 */
+	protected function recommended_plugins() {
+		$recommended_plugins = apply_filters( 'plover-kit/recommended_plugins', array(
+			array(
+				'slug'	=> 'plover-form',
+				'title' => __( 'Plover Form', 'plover-kit' ),
+				'desc'  => __( 'Block based Form Builder & Workflow Automation.', 'plover-kit' ),
+				'home'  => esc_url( 'https://wpplover.com/plugins/plover-form/' ),
+				'icon'	=> plover_kit()->app_url( 'assets/images/plover-form.png' ),
+				'installed' => defined( 'PLOVER_FORM_VERSION' ),
+			),
+		) );
+
+		return array_filter( $recommended_plugins, fn( $item ) => ! ( $item['installed'] ?? false ) );
 	}
 
 	/**

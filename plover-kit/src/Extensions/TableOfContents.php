@@ -91,7 +91,7 @@ class TableOfContents extends Extension {
      */
     public function add_anchor_to_heading( $block_content, $block ) {
         $know_headings = $this->known_heading_blocks();
-        if ( !isset( $know_headings[$block['blockName']] ) ) {
+        if ( !isset( $know_headings[(string) $block['blockName']] ) ) {
             return $block_content;
         }
         $html = new TagProcessor($block_content);
@@ -305,7 +305,7 @@ class TableOfContents extends Extension {
         }
         $known_headings = $this->known_heading_blocks();
         foreach ( $blocks as $block ) {
-            $block_name = $block['blockName'] ?? null;
+            $block_name = $block['blockName'] ?? '';
             if ( $block_name === 'core/nextpage' ) {
                 $page++;
             }
@@ -322,7 +322,7 @@ class TableOfContents extends Extension {
                     $headings = array_merge( $headings, $this->retrieve_headings_form_blocks( $block['innerBlocks'], $page ) );
                 }
             }
-            // handle hading block
+            // handle heading block
             if ( isset( $known_headings[$block_name] ) ) {
                 $heading = apply_filters( 'plover-kit/resolve_heading_block', $block );
                 if ( is_array( $heading ) && !empty( $heading ) ) {
@@ -410,7 +410,7 @@ class TableOfContents extends Extension {
                     'page' => $heading['page'],
                 ], $permalink );
             }
-            $html .= '<li><a class="plover-kit-toc__entry" href="' . $link . '#' . $anchor . '">' . $content . '</a>' . PHP_EOL;
+            $html .= '<li><a class="plover-kit-toc__entry" href="' . esc_url( $link . '#' . $anchor ) . '">' . esc_html( $content ) . '</a>' . PHP_EOL;
             if ( !empty( $node['children'] ) ) {
                 $html .= $this->generate_toc( $node['children'], $attributes );
             }
